@@ -40,6 +40,15 @@ class ValidateSkillsTests(unittest.TestCase):
         )
         self.assertEqual(self.validate(content), [])
 
+    def test_accepts_indented_delimiter_in_description(self):
+        content = "---\ndescription: |\n  ---\n  Example.\nname: aossie-example\n---\n"
+        self.assertEqual(self.validate(content), [])
+
+    def test_rejects_duplicate_metadata_keys(self):
+        content = "---\nname: invalid_name\nname: aossie-example\ndescription: Example.\n---\n"
+        errors = self.validate(content)
+        self.assertTrue(any("duplicate key 'name'" in error for error in errors))
+
     def test_rejects_bad_frontmatter(self):
         cases = [
             ("# no frontmatter\n", "start with ---"),

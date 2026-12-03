@@ -12,6 +12,21 @@ NON_SKILL_DIRS = {"InteractiveSimulation", "public", "scripts", "tests"}
 NAME_PATTERN = re.compile(r"aossie(?:-[a-z0-9]+)+\Z")
 
 
+class FrontmatterLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        if isinstance(node, yaml.MappingNode):
+            seen = set()
+            for key, _ in node.value:
+                if key.tag != "tag:yaml.org,2002:str":
+                    continue
+                if key.value in seen:
+                    raise yaml.constructor.ConstructorError(
+                        None, None, f"duplicate key {key.value!r}", key.start_mark
+                    )
+                seen.add(key.value)
+        return super().construct_mapping(node, deep=deep)
+
+
 def discover_skill_dirs(root: Path) -> list[Path]:
     return sorted(
         (
@@ -35,15 +50,15 @@ def validate_skill(skill_dir: Path) -> list[str]:
     except (OSError, UnicodeError) as error:
         return [f"{label}: could not read file: {error}"]
 
-    if not lines or lines[0].strip() != "---":
+    if not lines or lines[0].rstrip() != "---":
         return [f"{label}: YAML frontmatter must start with --- on the first line"]
     end = next(
-        (i for i, line in enumerate(lines[1:], 1) if line.strip() == "---"), None
+        (i for i, line in enumerate(lines[1:], 1) if line.rstrip() == "---"), None
     )
     if end is None:
         return [f"{label}: YAML frontmatter is missing its closing --- delimiter"]
     try:
-        metadata = yaml.safe_load("\n".join(lines[1:end]))
+        metadata = yaml.load("\n".join(lines[1:end]), Loader=FrontmatterLoader)
     except yaml.YAMLError as error:
         return [f"{label}: invalid YAML frontmatter: {error}"]
     if not isinstance(metadata, dict):

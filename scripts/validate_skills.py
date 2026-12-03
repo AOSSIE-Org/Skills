@@ -6,7 +6,6 @@ from pathlib import Path
 
 import yaml
 
-
 ROOT = Path(__file__).resolve().parents[1]
 NON_SKILL_DIRS = {"InteractiveSimulation", "public", "scripts", "tests"}
 NAME_PATTERN = re.compile(r"aossie(?:-[a-z0-9]+)+\Z")

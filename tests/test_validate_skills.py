@@ -65,7 +65,9 @@ class ValidateSkillsTests(unittest.TestCase):
                 (skill_dir / "SKILL.md").write_text(content, encoding="utf-8")
 
         first, second = validate_repository(self.root)
-        self.assertTrue(first.startswith("a-invalid-date/SKILL.md: invalid YAML frontmatter:"))
+        self.assertTrue(
+            first.startswith("a-invalid-date/SKILL.md: invalid YAML frontmatter:")
+        )
         self.assertEqual(second, "b-missing-file/SKILL.md: missing SKILL.md file")
 
     def test_rejects_bad_frontmatter(self):
@@ -94,7 +96,9 @@ class ValidateSkillsTests(unittest.TestCase):
                     if message == "kebab-case"
                     else f"'{message}' must be a non-empty string"
                 )
-                self.assertEqual(self.validate(content), [f"example/SKILL.md: {expected}"])
+                self.assertEqual(
+                    self.validate(content), [f"example/SKILL.md: {expected}"]
+                )
 
 
 if __name__ == "__main__":

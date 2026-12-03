@@ -59,7 +59,7 @@ def validate_skill(skill_dir: Path) -> list[str]:
         return [f"{label}: YAML frontmatter is missing its closing --- delimiter"]
     try:
         metadata = yaml.load("\n".join(lines[1:end]), Loader=FrontmatterLoader)
-    except yaml.YAMLError as error:
+    except (yaml.YAMLError, ValueError) as error:
         return [f"{label}: invalid YAML frontmatter: {error}"]
     if not isinstance(metadata, dict):
         return [f"{label}: YAML frontmatter must be a mapping"]

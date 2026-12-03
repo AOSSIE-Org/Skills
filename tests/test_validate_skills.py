@@ -2,7 +2,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_skills import discover_skill_dirs, validate_repository
+from scripts.validate_skills import (
+    discover_skill_dirs,
+    validate_repository,
+    validate_skill,
+)
 
 
 class ValidateSkillsTests(unittest.TestCase):
@@ -13,13 +17,12 @@ class ValidateSkillsTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
-    def validate(self, content: str | None, directory: str | None = None) -> list[str]:
-        directory = directory or f"example-{len(list(self.root.iterdir()))}"
-        skill_dir = self.root / directory
-        skill_dir.mkdir()
-        if content is not None:
+    def validate(self, content: str) -> list[str]:
+        with tempfile.TemporaryDirectory(dir=self.root) as fixture:
+            skill_dir = Path(fixture) / "example"
+            skill_dir.mkdir()
             (skill_dir / "SKILL.md").write_text(content, encoding="utf-8")
-        return validate_repository(self.root)
+            return validate_skill(skill_dir)
 
     def test_discovers_skills_and_reports_missing_files(self):
         (self.root / "a-skill").mkdir()
@@ -49,6 +52,22 @@ class ValidateSkillsTests(unittest.TestCase):
         errors = self.validate(content)
         self.assertTrue(any("duplicate key 'name'" in error for error in errors))
 
+    def test_repository_reports_invalid_yaml_date_and_continues(self):
+        fixtures = {
+            "a-invalid-date": "---\nname: aossie-example\ndescription: 2026-02-30\n---\n",
+            "b-missing-file": None,
+            "c-quoted-date": "---\nname: aossie-example\ndescription: '2026-02-30'\n---\n",
+        }
+        for directory, content in fixtures.items():
+            skill_dir = self.root / directory
+            skill_dir.mkdir()
+            if content is not None:
+                (skill_dir / "SKILL.md").write_text(content, encoding="utf-8")
+
+        first, second = validate_repository(self.root)
+        self.assertTrue(first.startswith("a-invalid-date/SKILL.md: invalid YAML frontmatter:"))
+        self.assertEqual(second, "b-missing-file/SKILL.md: missing SKILL.md file")
+
     def test_rejects_bad_frontmatter(self):
         cases = [
             ("# no frontmatter\n", "start with ---"),
@@ -64,14 +83,18 @@ class ValidateSkillsTests(unittest.TestCase):
         cases = [
             ("---\ndescription: present\n---\n", "name"),
             ("---\nname: aossie-example\n---\n", "description"),
-            ("---\nname: ''\ndescription: null\n---\n", "name"),
+            ("---\nname: ''\ndescription: present\n---\n", "name"),
             ("---\nname: aossie-ok\ndescription: ''\n---\n", "description"),
             ("---\nname: AOSSIE_bad\ndescription: fine\n---\n", "kebab-case"),
         ]
         for content, message in cases:
-            with self.subTest(message=message):
-                errors = self.validate(content)
-                self.assertTrue(any(message in error for error in errors))
+            with self.subTest(content=content):
+                expected = (
+                    "'name' must use lowercase kebab-case and start with 'aossie-'"
+                    if message == "kebab-case"
+                    else f"'{message}' must be a non-empty string"
+                )
+                self.assertEqual(self.validate(content), [f"example/SKILL.md: {expected}"])
 
 
 if __name__ == "__main__":

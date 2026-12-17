@@ -1,10 +1,10 @@
-# Contributing to TODO: Project Name
+# Contributing to AOSSIE Skills
 
-⭐ First off, thank you for considering contributing to this project! ⭐
+⭐ First off, thank you for considering contributing to **AOSSIE Skills** (Skills Core)! ⭐
 
 We welcome contributions from everyone. By participating in this project, you agree to abide by our Code of Conduct.
 
-## � IMPORTANT: Discord Communication is Mandatory
+## IMPORTANT: Discord Communication is Mandatory
 
 **All project communication MUST happen on Discord. We do not pay attention to GitHub notifications.**
 
@@ -15,7 +15,7 @@ We welcome contributions from everyone. By participating in this project, you ag
 
 **PRs without Discord updates will not be reviewed or may face delays.**
 
-## �📋 Table of Contents
+## Table of Contents
 
 - [How Can I Contribute?](#how-can-i-contribute)
 - [Coding with AI](#coding-with-ai)
@@ -43,91 +43,104 @@ Before creating bug reports, please check existing issues to avoid duplicates. W
 Feature suggestions are welcome! Please:
 
 - Check if the feature has already been suggested
-- Provide a clear description of the feature
-- Explain why this feature would be useful
-- Include examples of how it would work
-### Contributing Code
+- Check [GLOSSARY.md](./GLOSSARY.md) and existing skill folders so you do not duplicate an existing skill's trigger scope
+- Provide a clear description of the skill or improvement
+- Explain why it would be useful across the AOSSIE Skills Ecosystem
+- Include examples of when the skill should trigger
 
-1. **Submit an Issue First**: For features, bugs, or enhancements, create an issue first
-2. **Get Assigned**: Wait to be assigned before starting work(preferable)
-3. **Submit Your PR**: Once assigned, create a PR addressing the issue
-4. **Unrelated PRs**: Pull requests unrelated to issues may be closed or take longer to review
+### Contributing Code or Skills
+
+1. **Read `AGENTS.md` First**: Review [AGENTS.md](./AGENTS.md) and [Brand.md](./Brand.md) to understand the repository's public interface and terminology rules.
+2. **Submit an Issue First**: For features, bugs, or enhancements, create an issue first.
+3. **Get Assigned**: Wait to be assigned before starting work (preferable).
+4. **Submit Your PR**: Once assigned, create a PR addressing the issue.
+5. **Unrelated PRs**: Pull requests unrelated to issues may be closed or take longer to review.
 
 ## 🤖 Coding with AI
 
 We accept the use of AI-powered tools (GitHub Copilot, ChatGPT, Claude, Cursor, etc.) for contributions, whether for code, tests, or documentation.
 
-⚠️ However, transparency is required: if you use AI assistance, please mention it in your PR description. This helps maintainers during code review and ensure the quality of contributions.
+⚠️ However, transparency is required: if you use AI assistance, please mention it in your PR description. This helps maintainers during code review and ensures the quality of contributions. See also [`GIT-DIS-AIPolicy/SKILL.md`](./GIT-DIS-AIPolicy/SKILL.md).
 
 What we expect:
-- **Disclose AI usage**: A simple note like "Used GitHub Copilot for autocompletion" or "Generated initial test structure with ChatGPT" is sufficient.
+- **Disclose AI usage**: Specify the tool used (e.g., "Used GitHub Copilot for autocompletion" or "Drafted initial skill documentation with Claude").
 - **Specify the scope**: Indicate which parts of your contribution involved AI assistance.
-- **Review AI-generated content**: Ensure you understand and have verified any AI-generated code before submitting.
+- **Review AI-generated content**: Ensure you understand and have verified any AI-generated code, scripts, or skill definitions before submitting.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-TODO: List prerequisites specific to your project
+- **Git** for version control
+- **Python 3.x** (only required if running the `InteractiveSimulation` demo locally or runnable scripts under `<skill-name>/scripts/`)
+- **pre-commit** (optional, recommended for running repository hygiene checks locally)
+
+Editing or adding `SKILL.md` files and documentation requires **no build step or Node.js/npm setup** — skills are plain Markdown files consumed directly by sync scripts in downstream AOSSIE repositories.
 
 ### Setup
 
 1. **Fork the Repository**
    ```bash
-   # Click the 'Fork' button at the top right of this page
+   # Click the 'Fork' button at the top right of https://github.com/AOSSIE-Org/Skills
    ```
 
 2. **Clone Your Fork**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/TODO.git
-   cd TODO
+   git clone https://github.com/YOUR_USERNAME/Skills.git
+   cd Skills
    ```
 
 3. **Add Upstream Remote**
    ```bash
-   git remote add upstream https://github.com/AOSSIE-Org/TODO.git
+   git remote add upstream https://github.com/AOSSIE-Org/Skills.git
    ```
 
-4. **Install Dependencies**
+4. **Run the Interactive Simulation (Optional)**
+   `InteractiveSimulation/` is a standalone static demo app (separate from the skill catalog). To preview it locally:
    ```bash
-   npm install
-   # or yarn install
-   # or pnpm install
+   cd InteractiveSimulation
+   python -m http.server 8000
    ```
-
-5. **Run the Project**
-   ```bash
-   npm run dev
-   ```
+   Then open `http://localhost:8000` in your browser.
 
 ## 🔄 Development Workflow
 
 ### 1. Create a Feature Branch
 
-Always work on a new branch, never on `main` or `dev`:
+Always work on a new branch, never on `main`:
 
 ```bash
 git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
+# or
+git checkout -b docs/your-doc-update
 ```
 
 ### 2. Make Your Changes
 
-- Write clean, readable code
-- Follow the project's code style
-- Add comments where necessary
-- Update documentation if needed
+- Follow the repository layout and `SKILL.md` frontmatter schema described in [AGENTS.md](./AGENTS.md) (`<skill-name>/SKILL.md`, optional `references/`, optional `scripts/`).
+- Treat folder names, frontmatter fields (`name`, `description`), and `references/` paths as a **public interface** — renaming or moving them breaks downstream sync scripts in **Skill Bot**, **PR Dashboard**, and project repositories until they re-sync.
+- Keep `SKILL.md` concise and move detailed reference material into `references/`.
+- Do not hand-edit `checklist-status.json`; it is generated by the OpenSSF checklist tooling referenced in [BestPracticesChecklist.md](./BestPracticesChecklist.md).
 
-### 3. Test Your Changes
+### 3. Validate Your Changes
 
-TODO: Add project-specific testing instructions
+Run local checks appropriate to the files you edited:
 
 ```bash
-npm test
-# or
-npm run lint
+# Run pre-commit hooks (YAML/JSON/TOML syntax, whitespace, line endings, secrets)
+pre-commit run --all-files
+
+# If you modified InteractiveSimulation/, verify it serves cleanly locally
+cd InteractiveSimulation && python -m http.server 8000
 ```
+
+In addition, manually verify:
+- Every `SKILL.md` has valid YAML frontmatter with `name` (kebab-case, prefixed with `aossie-` for org-wide skills) and `description` (written as a trigger condition).
+- All relative links (`./GLOSSARY.md`, `references/...`) resolve to existing files.
+- Any new load-bearing **bolded term** is defined in [GLOSSARY.md](./GLOSSARY.md).
+- If you edited files under `<skill-name>/scripts/`, run those scripts directly to verify they behave as expected.
 
 ### 4. Commit Your Changes
 
@@ -135,17 +148,17 @@ Write clear, concise commit messages:
 
 ```bash
 git add .
-git commit -m "feat: add user authentication"
+git commit -m "feat: add new org-wide skill"
 # or
-git commit -m "fix: resolve navigation bug"
+git commit -m "docs: update contributing guidelines"
 ```
 
 **Commit Message Format:**
-- `feat:` for new features
+- `feat:` for new features or skills
 - `fix:` for bug fixes
 - `docs:` for documentation changes
 - `style:` for formatting changes
-- `refactor:` for code refactoring
+- `refactor:` for restructuring without changing behavior
 - `test:` for adding tests
 - `chore:` for maintenance tasks
 
@@ -154,7 +167,6 @@ git commit -m "fix: resolve navigation bug"
 ```bash
 git fetch upstream
 git rebase upstream/main
-# or upstream/dev depending on the project
 ```
 
 ### 6. Push Your Changes
@@ -167,53 +179,29 @@ git push origin feature/your-feature-name
 
 ### Before Submitting
 
-- [ ] Your code follows the project's style guidelines
-- [ ] You've tested your changes thoroughly
-- [ ] You've updated relevant documentation
+- [ ] Your changes follow [AGENTS.md](./AGENTS.md), [Brand.md](./Brand.md), and [GLOSSARY.md](./GLOSSARY.md)
+- [ ] You have validated changed files (pre-commit checks, frontmatter, links, and `InteractiveSimulation/` if touched)
+- [ ] You have updated relevant documentation (`README.md`, `GLOSSARY.md`, etc.)
 - [ ] Your commits are clean and well-organized
-- [ ] You've rebased with the latest upstream changes
-- [ ] You've thought from the reviewer's perspective and made your PR easy to review
+- [ ] You have rebased with the latest `upstream/main`
+- [ ] You have disclosed any AI assistance used
 
 ### Submitting a Pull Request
 
-1. Go to the original repository on GitHub
-2. Click "New Pull Request"
-3. Select your fork and branch
-4. Fill out the PR template with:
-   - Clear description of changes
-   - Link to related issue(s)
-   - Screenshots (if UI changes)
-   - Testing steps
-
-### PR Description Template
-
-```markdown
-## Description
-Brief description of what this PR does
-
-## Related Issue
-Closes #issue_number
-
-
-## Screenshots/Video (if applicable)
-Add screenshots here
-
-## Testing(if applicable)
-Steps to test the changes
-
-## Checklist
-- [ ] Code follows style guidelines
-- [ ] Self-review completed
-- [ ] Documentation updated
-- [ ] Tests added/updated
-```
+1. Go to [AOSSIE-Org/Skills](https://github.com/AOSSIE-Org/Skills) on GitHub.
+2. Click **New Pull Request** and select your fork and branch.
+3. Fill out the [PR template](./.github/PULL_REQUEST_TEMPLATE.md), including:
+   - Linked issue (`Fixes #<issue_number>`)
+   - Clear description of changes (note if downstream `org-wide-skills/` mirrors will need to re-sync)
+   - Screenshots or recordings (for `InteractiveSimulation/` UI changes)
+   - Validation steps performed and AI usage disclosure
 
 ### After Submission
 
-- Post your PR in the project's Discord channel for visibility(**IMPORTANT**)
+- Post your PR in the project's Discord channel for visibility (**IMPORTANT**)
 - Respond to review comments promptly
 - Make requested changes in new commits
-- Be patient - maintainers will review when available
+- Be patient — maintainers will review when available
 - Use `[WIP]` in your PR title for incomplete PRs. Don't use this as a way to gatekeep; focus on one change until it gets merged.
 
 ### Reviewing PRs
@@ -223,35 +211,24 @@ Steps to test the changes
 
 ## 📝 Code Style Guidelines
 
-TODO: Add project-specific code style guidelines
+### Skills & Markdown (`SKILL.md`, `README.md`, `docs`)
 
-### General Guidelines
+- Follow terminology and capitalization rules in [Brand.md](./Brand.md) (e.g., **AOSSIE Skills Ecosystem**, **Skills Core**, **PR Dashboard**, **Skill Bot**, **Skill Updater**, `` `AGENTS.md` ``, `` `.agents` ``, **local-first**, **zero knowledge loss**).
+- Write each skill's `description` frontmatter as an agent trigger condition, not a feature summary.
+- Keep `SKILL.md` short and push detailed guidelines into `references/`.
+- Follow [`.editorconfig`](./.editorconfig): UTF-8, LF line endings, final newline, and preserve significant trailing spaces only in `.md` files where intentional.
 
-- Use meaningful variable and function names
-- Keep functions small and focused
-- Add comments for complex logic
-- Remove console.logs before committing
-- Avoid code duplication
-- Avoid unnecessary complexity and minor over-optimization
+### Scripts (`<skill-name>/scripts/`, `InteractiveSimulation/`)
 
-### JavaScript/TypeScript
-- Use ES6+ syntax
-- Prefer `const` over `let`, avoid `var`
-- Use arrow functions where appropriate
-- Follow ESLint rules
-
-### Python
-- Follow PEP 8 style guide
-- Use type hints where applicable
-- Write docstrings for functions/classes
+- Keep functions small and focused, avoid code duplication, and remove debug logs before committing.
+- For **Python**: follow PEP 8, use type hints where applicable, and write docstrings for functions/classes.
+- For **JavaScript/HTML/CSS** (such as `InteractiveSimulation/`): use ES6+ syntax, prefer `const` over `let`, and avoid `var`.
 
 ## 🔧 Debugging Pre-commit Hooks
 
-Pre-commit hooks help maintain code quality by running automated checks before each commit. This section helps you troubleshoot common issues.
+Pre-commit hooks help maintain code quality by running automated checks before each commit. This repository uses [`.pre-commit-config.yaml`](./.pre-commit-config.yaml).
 
 ### Initial Setup
-
-If pre-commit is configured in this project, install it first:
 
 ```bash
 pip install pre-commit
@@ -306,14 +283,7 @@ File .github/workflows/test.yml: mapping values are not allowed here
 ```
 
 **Solution:**
-```bash
-# Fix the syntax error in the file (check line number in error)
-# Common issues:
-# - Incorrect indentation
-# - Missing colons
-# - Invalid characters
-# Then commit again
-```
+Fix the syntax error at the reported line number (indentation, missing colons, or invalid characters), then re-stage and commit.
 
 #### 4. **Pre-commit Hook Failed: Detect Secrets**
 
@@ -322,23 +292,10 @@ File .github/workflows/test.yml: mapping values are not allowed here
 detect-secrets...........................................................Failed
 - hook id: detect-secrets
 - exit code: 1
-
-Potential secrets about to be added to git repo:
-
-  Secret Type: AWS Access Key
-  Location:    config/settings.py:42
 ```
 
 **Solution:**
-```bash
-# Option 1: Remove the secret and use environment variables
-# Replace hardcoded secrets with:
-# API_KEY = os.getenv('API_KEY')
-
-# Option 2: If it's a false positive, update baseline:
-# detect-secrets scan > .secrets.baseline
-# git add .secrets.baseline
-```
+Remove any hardcoded secrets and load them from environment variables instead.
 
 #### 5. **Pre-commit Hook Failed: Mixed Line Endings**
 
@@ -347,7 +304,6 @@ Potential secrets about to be added to git repo:
 Mixed line ending........................................................Failed
 - hook id: mixed-line-ending
 - exit code: 1
-- files were modified by this hook
 ```
 
 **Solution:**
@@ -357,117 +313,10 @@ git add .
 git commit -m "your message"
 ```
 
-#### 6. **Pre-commit Hook Failed: Large Files**
+#### 6. **Pre-commit Hook Failed: Large Files & Merge Conflict Markers**
 
-**Error:**
-```text
-Check for added large files..............................................Failed
-- hook id: check-added-large-files
-- exit code: 1
-
-large.zip (5.2 MB) exceeds 500 KB
-```
-
-**Solution:**
-```bash
-# Option 1: Remove large files
-git rm --cached large.zip
-
-# Option 2: Use Git LFS for large files
-git lfs install
-git lfs track "*.zip"
-git add .gitattributes
-
-# Option 3: Increase limit (not recommended)
-# Edit .pre-commit-config.yaml:
-# args: ['--maxkb=10000']  # 10MB
-```
-
-#### 7. **Pre-commit Hook Failed: Merge Conflict Markers**
-
-**Error:**
-```text
-Check for merge conflicts................................................Failed
-- hook id: check-merge-conflict
-- exit code: 1
-
-Merge conflict markers found in:
-  src/main.js:45
-```
-
-**Solution:**
-```bash
-# Open the file and remove conflict markers:
-# <<<<<<< HEAD
-# =======
-# >>>>>>> branch-name
-
-# Then commit again
-```
-
-#### 8. **Pre-commit Not Running**
-
-**Problem:** Commits go through without pre-commit checks
-
-**Solution:**
-```bash
-# Reinstall pre-commit hooks
-pre-commit uninstall
-pre-commit install
-
-# Verify installation
-pre-commit run --all-files
-```
-
-#### 9. **Pre-commit Takes Too Long**
-
-**Problem:** Pre-commit is slow on every commit
-
-**Solution:**
-```bash
-# Run only on changed files (default behavior)
-git commit -m "message"
-
-# Skip pre-commit for quick commits (use sparingly!)
-git commit --no-verify -m "message"
-
-# Update pre-commit hooks
-pre-commit autoupdate
-```
-
-#### 10. **Hook Installation Failed**
-
-**Error:**
-```text
-An error has occurred: InvalidManifestError:
-=====> /path/to/.pre-commit-config.yaml does not exist
-```
-
-**Solution:**
-```bash
-# Ensure you're in the project root directory
-cd /path/to/project/root
-
-# Verify config file exists
-ls -la .pre-commit-config.yaml
-
-# Reinstall
-pre-commit install
-```
-
-### Bypassing Pre-commit (Emergency Only)
-
-**⚠️ Use only when absolutely necessary:**
-
-```bash
-# Skip pre-commit hooks for a single commit
-git commit --no-verify -m "emergency fix"
-
-# Or use the short flag
-git commit -n -m "emergency fix"
-```
-
-**Note:** This should be rare. If you need to bypass frequently, discuss with maintainers.
+- For `check-added-large-files`: remove unintended large binaries with `git rm --cached <file>`.
+- For `check-merge-conflict`: resolve `<<<<<<<`, `=======`, and `>>>>>>>` markers and re-stage.
 
 ### Running Pre-commit Manually
 
@@ -476,33 +325,8 @@ git commit -n -m "emergency fix"
 pre-commit run --all-files
 
 # Run a specific hook
-pre-commit run trailing-whitespace --all-files
-
-# Run on specific files
-pre-commit run --files src/main.js src/utils.js
+pre-commit run check-yaml --all-files
 ```
-
-### Updating Pre-commit Hooks
-
-```bash
-# Update to latest versions
-pre-commit autoupdate
-
-# Clean and reinstall
-pre-commit clean
-pre-commit install
-```
-
-### Getting Help
-
-If you encounter issues not covered here:
-
-1. Check [pre-commit documentation](https://pre-commit.com/)
-2. Review the error message carefully (it usually tells you what's wrong)
-3. Ask in the project's Discord channel
-4. Search for similar issues in the repository
-
-**Remember:** Pre-commit hooks are there to help you maintain code quality. Don't fight them - fix the issues they find!
 
 ## 🌟 Community Guidelines
 
@@ -511,31 +335,26 @@ If you encounter issues not covered here:
 - Be respectful and inclusive
 - Provide constructive feedback
 - Help others when you can
-- Ask questions - no question is too small!
+- Ask questions — no question is too small!
 
 ### Progress Updates
 
-- If your work is taking longer than expected, comment on the discord with updates
-- Issues should be completed within 5-30 days depending on complexity
-- If you can no longer work on an issue, let maintainers know on discord
+- If your work is taking longer than expected, comment on Discord with updates
+- Issues should be completed within 5–30 days depending on complexity
+- If you can no longer work on an issue, let maintainers know on Discord
 
 ### Getting Help
 
-- Check existing documentation first
+- Check existing documentation (`AGENTS.md`, `README.md`, `GLOSSARY.md`) first
 - Search closed issues for similar problems
-- Ask in Discord 
-- Tag maintainers if your PR is unattended for 1-2 weeks on discord
+- Ask on [Discord](https://discord.gg/hjUhu33uAn)
+- Tag maintainers on Discord if your PR is unattended for 1–2 weeks
 
 ## 🎯 Issue Assignment
 
 - One contributor per issue (unless specified otherwise)
-<!--
-- Wait for assignment before starting work
-- Issues will be reassigned if inactive for extended periods
--->
 - If there are no active PRs for an issue for 2+ days, mention your intent under the issue and begin
 - Avoid working on issues which are assigned to someone, even if they are inactive
-- Check for existing PRs before starting to avoid duplication, as there might PRs that didn't mention the related issue
+- Check for existing PRs before starting to avoid duplication, as there may be PRs that didn't mention the related issue
 
-
-Thank you for contributing to TODO! Your efforts help make this project better for everyone. 🚀
+Thank you for contributing to AOSSIE Skills! Your efforts help make this project better for everyone. 🚀

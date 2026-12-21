@@ -73,10 +73,9 @@
         "automation"
       ]
     },
-
     {
       "title": "Frontend: Add Required Footer Elements(if applicable)",
-      "body": "## Description\nIf this is a frontend project, ensure it has a proper footer with all required elements.\n\n## Tasks\n- [ ] Verify footer exists on all pages\n- [ ] Add copyright statement: \"\u00a9 2025 AOSSIE\"\n- [ ] Add \"KYA (Know Your Assumptions)\" link/element\n- [ ] Ensure footer is consistent across all pages\n\n## Requirements\nAll AOSSIE frontends must include:\n- Copyright statement: `\u00a9 2025 AOSSIE`\n- KYA (Know Your Assumptions)\n\n## Resources\n- [Bene](https://ergo.bene.stability.nexus/) for Ergo is a project that does KYA very nicely, as a modal that is shown when the user first visits the website and also when the user clicks the link in the footer. We should follow this approach.\n- [KYA Template](https://github.com/StabilityNexus/Info/blob/main/KYA.md) - Use this template for creating your KYA content.\n\n**Note**: If this is not a frontend project, you can close this issue.\n",
+      "body": "## Description\nIf this is a frontend project, ensure it has a proper footer with all required elements.\n\n## Tasks\n- [ ] Verify footer exists on all pages\n- [ ] Add copyright statement: \"© 2025 AOSSIE\"\n- [ ] Add \"KYA (Know Your Assumptions)\" link/element\n- [ ] Ensure footer is consistent across all pages\n\n## Requirements\nAll AOSSIE frontends must include:\n- Copyright statement: `© 2025 AOSSIE`\n- KYA (Know Your Assumptions)\n\n## Resources\n\n**Note**: If this is not a frontend project, you can close this issue.\n",
       "labels": [
         "frontend",
         "documentation",
@@ -127,15 +126,6 @@
         "frontend",
         "enhancement",
         "seo"
-      ]
-    },
-    {
-      "title": "Blockchain: Add Token List Support for ERC20 Selection (if applicable)",
-      "body": "## Description\nIf this is an EVM-based blockchain project that allows users to deploy contracts with custom ERC20 tokens, improve the user experience by allowing users to select tokens from a curated list in addition to manually inputting contract addresses.\n\n## Context\nCurrently, some AOSSIE EVM-based projects only support manual ERC20 contract address input. Users should also be able to choose from a pre-populated list of supported tokens for better UX.\n\n## Tasks\n- [ ] Check if this project involves ERC20 token selection for contract deployment\n- [ ] Integrate the StabilityNexus TokenList\n- [ ] Implement UI dropdown/selector for supported tokens\n- [ ] Keep the option for manual contract address input\n- [ ] Validate manually entered contract addresses\n- [ ] Add token logo/icon display in the selector\n- [ ] Implement token search/filter functionality\n- [ ] Add proper error handling for invalid addresses\n- [ ] Test with various tokens from the list\n- [ ] Update documentation with new token selection feature\n\n## Benefits\n- Improved user experience\n- Reduced errors from manual address input\n- Visual token identification with logos\n- Faster token selection\n\n## Resources\n- [StabilityNexus TokenList](https://github.com/StabilityNexus/TokenList) - Check README for integration details and supported tokens\n\n**Note**: If this is not an EVM-based blockchain project, you can close this issue.\n",
-      "labels": [
-        "blockchain",
-        "enhancement",
-        "ux"
       ]
     },
     {

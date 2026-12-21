@@ -495,7 +495,7 @@ const SCENARIOS = {
                 run: async (engine) => {
                     engine.focusCards(['dash']);
                     await logSequence(engine, [
-                        ["PR Dashboard: main.py -> github.py fetch_prs() — `gh api` GET closed PRs for the hardcoded REPO constant, StabilityNexus/MiniChain.", "info"],
+                        ["PR Dashboard: main.py -> github.py fetch_prs() — `gh api` GET closed PRs for the hardcoded REPO constant.", "info"],
                         ["PR Dashboard: currently fetches state=closed (a test/demo configuration) — not live open-PR triage, despite the README describing it that way.", "warn"],
                         ["PR Dashboard: fetch_pr_files() + regex-extracts the 'Walkthrough'/'Changes' section from each PR's CodeRabbit review comment.", "info"]
                     ]);

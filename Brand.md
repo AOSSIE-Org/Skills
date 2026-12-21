@@ -11,7 +11,6 @@ All official logos are stored in the [`/public`](./public) directory of this rep
 
 - **Skills Ecosystem Logo:** `/public/skills-logo.svg` — The primary logo for the project. A dark folder glyph with blurred red and blue "context" blobs and an orange highlight card, capped with pixel-art `SKILLS.MD` text. Represents the ecosystem's core idea: project knowledge (skills) captured and organized as living documentation. Use this as the primary mark for the Skills Core repository, since it is the ecosystem's namesake module.
 - **AOSSIE Logo:** `/public/aossie-logo.svg` — Parent organization mark. Used alongside the Skills Ecosystem logo in README headers and cross-org materials, never as a substitute for it.
-- **Stability Nexus Badge:** `/public/stability.svg` — Project stability status indicator, shown in README headers.
 
 Use `skills-logo.svg` on dark or neutral backgrounds — its base fill (`#1C1818`) is designed to sit on dark surfaces; on light backgrounds, keep it inside a dark card/container rather than placing it directly on white.
 

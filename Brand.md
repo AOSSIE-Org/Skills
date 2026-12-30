@@ -35,7 +35,7 @@ The palette is drawn directly from the Skills Ecosystem logo. It favors a dark, 
 Documentation in this repository (READMEs, `AGENTS.md`, skill files, `GLOSSARY.md`) is plain Markdown rendered by GitHub, so typography is governed by GitHub's default rendering rather than custom CSS. Where custom HTML/CSS is used (e.g. README badge headers, diagrams), follow these conventions for consistency with the rest of the ecosystem:
 
 - **Primary Stack:** `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
-- **Monospace (file/module names):** default system monospace — always wrap `AGENTS.md`, `context.md`, `gap_log.json`, and similar filenames in inline code formatting.
+- **Monospace (file/module names):** default system monospace — always wrap `AGENTS.md`, `context.md`, `gap_log.jsonl`, and similar filenames in inline code formatting.
 - **Weights:** Regular (400) for body copy; Bold (700–800) for module names and headings.
 - **Usage:** Module names in diagrams/tables should be bold; supporting descriptions should be regular weight and muted in color, mirroring the `<b><font color='#F59E0B'>ModuleName</font></b>` pattern used in this README's Mermaid diagrams.
 

@@ -312,7 +312,7 @@ const REPO_METADATA = {
     "GSoC-Info-Assistant": { keywords: ["gsoc", "gsoc info", "gsoc eligibility", "gsoc timeline", "gsoc faq"] }
 };
 
-// Real, verbatim historical entries from SkillBot/gap_log.json — proof this
+// Real, verbatim historical entries from SkillBot's gap log (then gap_log.json, now gap_log.jsonl) — proof this
 // is grounded in actual production traffic, not a hypothetical.
 const REAL_GAP_LOG_SEED = [
     { reason: "repo_clarification_needed", query: "Hey Chatbot" },
@@ -411,12 +411,12 @@ const SCENARIOS = {
 
                     if (!detected) {
                         await logSequence(engine, [
-                            [`SkillBot: detect_repo_by_keywords() found no keyword hit in "${lastSentMessage}". classify_repo_with_llm() fallback is tried next — treated here as also inconclusive, matching real gap_log.json entries for short/ambiguous messages like "Hey Chatbot".`, "warn"]
+                            [`SkillBot: detect_repo_by_keywords() found no keyword hit in "${lastSentMessage}". classify_repo_with_llm() fallback is tried next — treated here as also inconclusive, matching real gap_log.jsonl entries for short/ambiguous messages like "Hey Chatbot".`, "warn"]
                         ]);
                         engine.simulateDiscordBotMsg("I couldn't tell which project this is about — could you name the repo (e.g. SocialShareButton, OrgExplorer)?");
                         await logSequence(engine, [
                             ["SkillBot: _resolve_repo() returned None → sends clarification, logs gap, and RETURNS. The general LLM is never called on this path.", "warn"],
-                            [`SkillBot: gap_log.json += {"reason":"repo_clarification_needed","query":"${lastSentMessage}"}`, "warn"]
+                            [`SkillBot: gap_log.jsonl += {"reason":"repo_clarification_needed","query":"${lastSentMessage}"}`, "warn"]
                         ]);
                         await engine.animatePacket("bot", "updater", () => {
                             engine.addGapLogEntry({ reason: "repo_clarification_needed", query: lastSentMessage });
@@ -480,7 +480,7 @@ const SCENARIOS = {
                         ? "Per .agent/instructions/setup.md: run `npm install`, then either open index.html directly or run `npm start` — there's no build step for the core library."
                         : "Per .agent/core/architecture.md: the core library is zero-dependency and must stay under a 10KB gzipped bundle — see the Per-Repo Context card for the full file I just read.";
                     engine.simulateDiscordBotMsg(answer);
-                    engine.addLog("SkillBot: repo_context was non-empty and Ollama responded normally → NO gap is written here. (A gap would only fire if context.py came back empty, Ollama were unreachable, or an exception was thrown — see the 'Real: gap_log.json' panel for those exact reasons.)", "success");
+                    engine.addLog("SkillBot: repo_context was non-empty and Ollama responded normally → NO gap is written here. (A gap would only fire if context.py came back empty, Ollama were unreachable, or an exception was thrown — see the 'Real: gap_log.jsonl' panel for those exact reasons.)", "success");
                     engine.setCardActive("bot", true);
                 }
             }
@@ -856,7 +856,7 @@ function showFile(treeId, fileKey) {
 //   repo -> bot   (SkillBot reads .agent/ files)
 //   core -> bot   (SkillBot appends org-wide-skills/*/SKILL.md, last priority)
 //   repo -> dash  (PR Dashboard's context.py glob attempt — currently a no-op)
-//   bot  -> updater (SkillBot's conditional gap_log.json write)
+//   bot  -> updater (SkillBot's conditional gap_log.jsonl write)
 // core->dash, dash->updater, and any updater->* write-back edges from the
 // old mock were fictional — no such code exists anywhere in this org.
 function updateConnections() {

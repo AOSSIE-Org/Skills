@@ -271,7 +271,7 @@
                             <div class="gate-hint">This is not a scripted choice — it runs the real <code>detect_repo_by_keywords()</code> word-match against whatever you type below. Try one of these, or type your own:</div>
                             <div class="suggestion-row">
                                 <button type="button" class="choice-btn suggestion-chip" data-fill="How do I set up SocialShareButton for development?">"How do I set up SocialShareButton for development?" — matches a keyword</button>
-                                <button type="button" class="choice-btn suggestion-chip" data-fill="Hey Chatbot">"Hey Chatbot" — real gap_log.json example, matches nothing</button>
+                                <button type="button" class="choice-btn suggestion-chip" data-fill="Hey Chatbot">"Hey Chatbot" — real gap_log.jsonl example, matches nothing</button>
                             </div>
                         </div>
                         <div class="discord-input">
@@ -349,13 +349,13 @@
                             <i class="fa-solid fa-arrows-spin icon-updater"></i>
                             <h2>Gap Log &amp; Skill Updater</h2>
                         </div>
-                        <span class="badge badge-updater">gap_log.json is real · pipeline below is ROADMAP</span>
+                        <span class="badge badge-updater">gap_log.jsonl is real · pipeline below is ROADMAP</span>
                     </div>
-                    <p class="card-desc">SkillBot really does append to <code>gap_log.json</code> — but nothing in this org's codebase reads it back yet. The "Skill Updater" (BERTopic clustering, auto-drafted skill PRs) described in the org README lives, partially, in a separate, currently unintegrated repo.</p>
+                    <p class="card-desc">SkillBot really does append to <code>gap_log.jsonl</code> — but nothing in this org's codebase reads it back yet. The "Skill Updater" (BERTopic clustering, auto-drafted skill PRs) described in the org README lives, partially, in a separate, currently unintegrated repo.</p>
 
                     <div class="updater-simulator">
                         <div class="gap-log-section-header">
-                            <i class="fa-solid fa-database"></i> Real sink: <code>SkillBot/gap_log.json</code>
+                            <i class="fa-solid fa-database"></i> Real sink: <code>SkillBot/gap_log.jsonl</code>
                             <span class="badge badge-live">LIVE, UNCONSUMED</span>
                         </div>
                         <div class="gap-log-list" id="gap-log-list">
@@ -368,7 +368,7 @@
                                 <div class="pipeline-step" id="step-poll">
                                     <div class="step-icon"><i class="fa-solid fa-arrows-down-to-people"></i></div>
                                     <div class="step-info">
-                                        <h5>1. Poll gap_log.json + Discord</h5>
+                                        <h5>1. Poll gap_log.jsonl + Discord</h5>
                                         <p>Design intent only — described in the org README, not yet built here.</p>
                                     </div>
                                 </div>
@@ -445,9 +445,9 @@
                 <div class="guide-section">
                     <h3><i class="fa-solid fa-gears"></i> What's Actually Running</h3>
                     <div class="modules-grid" style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem;">
-                        <div class="module-item"><strong>Skill Bot:</strong> keyword-matches the message to a repo (LLM classifier as fallback only), concatenates that repo's context in a fixed priority order, and unconditionally calls Ollama (llama3.2). It logs a gap to <code>gap_log.json</code> only on specific failure reasons — <code>repo_clarification_needed</code>, <code>no_repo_context</code>, <code>ollama_unavailable</code>, <code>processing_error</code>, <code>thread_creation_failed</code> — never on a confidence/quality judgment, because none exists.</div>
+                        <div class="module-item"><strong>Skill Bot:</strong> keyword-matches the message to a repo (LLM classifier as fallback only), concatenates that repo's context in a fixed priority order, and unconditionally calls Ollama (llama3.2). It logs a gap to <code>gap_log.jsonl</code> only on specific failure reasons — <code>repo_clarification_needed</code>, <code>no_repo_context</code>, <code>ollama_unavailable</code>, <code>processing_error</code>, <code>thread_creation_failed</code> — never on a confidence/quality judgment, because none exists.</div>
                         <div class="module-item"><strong>PR Dashboard:</strong> a CLI script (<code>main.py</code>) that fetches PRs via <code>gh</code>, embeds them with <code>sentence-transformers</code>, clusters by cosine similarity, asks Ollama to explain each cluster afterward, and writes static HTML. It currently runs against closed PRs on a single hardcoded demo repo, and its skill-context loader currently no-ops (see "Docs vs Code").</div>
-                        <div class="module-item"><strong>Skill Updater:</strong> described in the org README as a BERTopic-based knowledge-evolution pipeline. <strong>Not integrated anywhere in this org's active codebase</strong> — <code>gap_log.json</code> is a real, growing file that nothing currently reads.</div>
+                        <div class="module-item"><strong>Skill Updater:</strong> described in the org README as a BERTopic-based knowledge-evolution pipeline. <strong>Not integrated anywhere in this org's active codebase</strong> — <code>gap_log.jsonl</code> is a real, growing file that nothing currently reads.</div>
                     </div>
                 </div>
 
